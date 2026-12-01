@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Barcha yangiliklar{% endblock %}
+
+{% block content %}
+    <h1>Barcha yangiliklar</h1>
+
+    {% for post in posts %}
+        <div class="card">
+            <h2><a href="{% url 'posts:post_detail' post.pk %}">{{ post.title }}</a></h2>
+            {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}" width="250">
+            {% endif %}
+            <p>{{ post.content|truncatewords:25 }}</p>
+            <small>{{ post.created_at }}</small>
+        </div>
+    {% empty %}
+        <div class="card">
+            <p>Hozircha yangiliklar yo'q.</p>
+        </div>
+    {% endfor %}
+{% endblock %}

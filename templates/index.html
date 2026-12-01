@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>Bosh sahifa</h1>
+        <p>Saytimizdagi so‘nggi yangiliklarni shu yerda ko‘rishingiz mumkin.</p>
+        <a class="btn" href="{% url 'posts:post_list' %}">Yangiliklarni ko'rish</a>
+    </div>
+{% endblock %}
