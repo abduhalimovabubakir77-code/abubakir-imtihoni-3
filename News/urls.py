@@ -1,10 +1,10 @@
-from django.urls import path
+﻿from django.urls import path
 from . import views
 
-app_name = 'posts'
+app_name = "posts"
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('posts/', views.post_list, name='post_list'),
-    path('posts/<int:pk>/', views.post_detail, name='post_detail'),
+    path("", views.home, name="home"),
+    path("posts/", views.post_list, name="post_list"),
+    path("posts/<int:pk>/", views.post_detail, name="post_detail"),
 ]

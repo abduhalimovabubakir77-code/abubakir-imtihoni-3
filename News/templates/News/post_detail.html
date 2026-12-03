@@ -1,0 +1,16 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <p><a class="btn" href="{% url 'posts:post_list' %}">← Yangiliklarga qaytish</a></p>
+        <h1>{{ post.title }}</h1>
+        <small>{{ post.created_at }}</small>
+        <br><br>
+        {% if post.image %}
+            <img src="{{ post.image.url }}" alt="{{ post.title }}" width="400">
+        {% endif %}
+        <p>{{ post.content }}</p>
+    </div>
+{% endblock %}
